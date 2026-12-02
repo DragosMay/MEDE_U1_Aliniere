@@ -1,0 +1,4 @@
+,n,J_max_vs_S2,J_max_vs_MET,J_max_vs_S2+METres,stabilitate_boot,p_vs_S2,p_vs_MET,emergent
+0,8,0.64,0.88,0.44,0.73,0.0,0.0,False
+1,26,0.55,0.96,0.47,0.83,0.004,0.0,False
+2,10,0.25,1.0,0.31,0.81,0.533,0.0,False
