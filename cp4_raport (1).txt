@@ -1,0 +1,98 @@
+===== RAPORT CP4 =====
+culture: Corn | n pe an: {2021: 7, 2022: 9, 2023: 18, 2024: 10} | NC = 3 | K_EMB = 3 | B_BOOT = 200 | SEASON = 16 - 30
+
+[1] silhouette k-means, 2-6 clustere
+view           S2    MET  S2+MET  S2+METres
+n_clusters                                 
+2           0.284  0.418   0.394      0.279
+3           0.331  0.446   0.487      0.305
+4           0.346  0.534   0.452      0.342
+5           0.378  0.581   0.463      0.353
+6           0.357  0.643   0.500      0.353
+
+[2] tabel principal
+           silhouette bootstrap_ARI silhouette_IC95  Jaccard_min_cluster  ARI_vs_an  dim_clustere
+S2              0.331   0.58 ± 0.25    [0.32, 0.51]                 0.69       0.25  [10, 15, 19]
+MET             0.446   0.62 ± 0.24    [0.40, 0.57]                 0.60       0.53   [7, 27, 10]
+S2+MET          0.487   0.71 ± 0.26    [0.37, 0.61]                 0.73       0.60   [8, 26, 10]
+S2+METres       0.305   0.38 ± 0.23    [0.31, 0.56]                 0.51       0.09  [18, 11, 15]
+
+[3] referinta zgomot gaussian (aceeasi covarianta)
+           sil_medie  sil_p95  ari_medie  ari_p95
+view                                             
+S2              0.30     0.37       0.54     0.73
+MET             0.31     0.37       0.63     0.74
+S2+MET          0.28     0.31       0.50     0.56
+S2+METres       0.27     0.31       0.46     0.58
+
+[4] ARI intre partitii
+             S2   MET  S2+MET  S2+METres
+S2         1.00  0.20    0.25       0.21
+MET        0.20  1.00    0.93       0.14
+S2+MET     0.25  0.93    1.00       0.11
+S2+METres  0.21  0.14    0.11       1.00
+
+[5] clustere S2+MET (emergent = nu e recuperat nici de S2, nici de MET, si e stabil)
+    n  J_max_vs_S2  J_max_vs_MET  J_max_vs_S2+METres  stabilitate_boot  p_vs_S2  p_vs_MET  emergent
+0   8         0.64          0.88                0.44              0.73    0.000       0.0     False
+1  26         0.55          0.96                0.47              0.83    0.004       0.0     False
+2  10         0.25          1.00                0.31              0.81    0.533       0.0     False
+S2        0.158
+MET       0.385
+S2+MET    0.487
+
+[6] clustere x an, S2+MET
+col_0  2021  2022  2023  2024
+row_0                        
+0         7     0     1     0
+1         0     9    17     0
+2         0     0     0    10
+
+[7] fenologie pe cluster S2+MET
+           SOS    POS    EOS   AMP   INT   n
+cluster                                     
+0        20.62  22.38  27.62  0.63  7.97   8
+1        18.04  21.54  26.42  0.59  9.31  26
+2        19.00  22.00  26.00  0.55  8.41  10
+         GDD_SOS  GDD_POS  GDD_EOS  T_SOS_POS  SOIL_SOS_POS  P_SOS_POS  P_3dec_pre_POS
+cluster                                                                               
+0          541.0    714.6    972.3       20.6           0.3       67.6            57.2
+1          335.2    683.3   1085.8       19.6           0.3      114.5            79.5
+2          593.1    955.6   1340.6       22.1           0.2       74.2            62.8
+
+[8] anomalii pe vedere
+  S2 ['2021_27/2021', '2023_22/2023', '2023_24/2023', '2024_11/2024']
+  MET ['2023_17/2023', '2023_21/2023', '2023_22/2023', '2023_24/2023']
+  S2+MET ['2023_17/2023', '2023_22/2023', '2023_24/2023', '2023_26/2023']
+  S2+METres ['2021_27/2021', '2023_22/2023', '2023_24/2023', '2024_11/2024']
+  Jaccard intre seturile de anomalii
+             S2   MET  S2+MET  S2+METres
+S2         1.00  0.33    0.33       1.00
+MET        0.33  1.00    0.60       0.33
+S2+MET     0.33  0.60    1.00       0.33
+S2+METres  1.00  0.33    0.33       1.00
+  doar in S2+MET: ['2023_26/2023']
+  fenologia anomaliilor S2+MET
+                 SOS   POS   EOS   AMP   INT
+parcel_id year                              
+2023_17   2023  17.0  20.0  25.0  0.64  9.43
+2023_22   2023  17.0  20.0  24.0  0.69  8.60
+2023_24   2023  16.0  20.0  24.0  0.65  8.55
+2023_26   2023  20.0  22.0  25.0  0.65  7.50
+
+[9] ablatie pe k
+     silhouette                         bootstrap_ARI                                       
+view        MET     S2 S2+MET S2+METres           MET           S2       S2+MET    S2+METres
+k                                                                                           
+2         0.455  0.434  0.555     0.422   0.62 ± 0.27  0.57 ± 0.22  0.68 ± 0.27  0.44 ± 0.27
+3         0.446  0.331  0.487     0.305   0.62 ± 0.25  0.55 ± 0.24  0.74 ± 0.25  0.39 ± 0.22
+5         0.392  0.286  0.372     0.257   0.58 ± 0.25  0.53 ± 0.20  0.71 ± 0.28  0.44 ± 0.24
+8          0.37  0.273   0.32     0.214   0.58 ± 0.26  0.54 ± 0.22  0.62 ± 0.23  0.42 ± 0.24
+
+[10] caz nevazut 2024
+           silhouette_train  d_test/d_train clustere_train clustere_2024
+view                                                                    
+S2                    0.403            1.32     [21, 5, 8]     [4, 4, 2]
+MET                   0.524            3.43     [22, 5, 7]    [0, 10, 0]
+S2+MET                0.478            2.09     [8, 23, 3]     [2, 8, 0]
+S2+METres             0.464            1.61     [23, 3, 8]     [8, 1, 1]
